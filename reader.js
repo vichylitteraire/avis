@@ -35,7 +35,7 @@ function pageImage(number) {
   if (!cache.has(number)) {
     const image = new Image();
     image.className = 'sheet';
-    image.src = 'edition/page-' + String(number).padStart(2, '0') + '.jpg';
+    image.src = 'page-' + String(number).padStart(2, '0') + '.jpg';
     image.alt = number === 1 ? 'Couverture du numéro 1' :
       number === issuePages ? 'Quatrième de couverture' : 'Page ' + number;
     cache.set(number, image);
