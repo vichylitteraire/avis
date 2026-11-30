@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5eee1">
+<meta name="description" content="Feuilletez le premier numéro de Génération Pro, le magazine de VAECF.">
+<title>GÉNÉRATION PRO — Le magazine de VAECF</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="reader.js"></script>
+</head>
+<body>
+<div id="shelf">
+  <header class="mast frame">
+    <a class="brand" href="#bibliotheque" aria-label="Génération Pro, accueil">GÉNÉRATION <b>PRO</b></a>
+    <a class="nav" href="#bibliotheque" aria-current="page">Bibliothèque</a>
+  </header>
+  <main id="bibliotheque" class="frame">
+    <div class="edition-line"><span>LE MAGAZINE DE VAECF</span><span>ÉDITION 2027</span></div>
+    <article class="feature">
+      <div class="copy">
+        <p class="kicker">N° 01 <span></span> PREMIER NUMÉRO</p>
+        <h1>Et demain,<br>vous serez<br><em>qui&nbsp;?</em></h1>
+        <p class="intro">Des portraits d’apprentis, des métiers à découvrir et des conseils pour imaginer la suite.</p>
+        <div class="actions">
+          <a class="primary" id="open-reader" href="#lecture">Feuilleter le numéro</a>
+          <a class="download" href="edition/generation-pro-01.pdf" download>Télécharger le PDF</a>
+        </div>
+        <p class="meta">20 PAGES <span>·</span> LECTURE EN LIGNE</p>
+      </div>
+      <figure class="display">
+        <a class="cover" href="#lecture" aria-label="Feuilleter le numéro 1">
+          <img src="edition/cover.jpg" width="421" height="650" alt="Couverture de Génération Pro. Dans une rue de nuit, un carnet intitulé Qui suis-je ? dépasse d’une poche.">
+        </a>
+        <div class="ledge" aria-hidden="true"></div>
+        <figcaption><span>GÉNÉRATION PRO</span><span>N° 01 / 2027</span></figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="frame foot"><span>GÉNÉRATION <b>PRO</b></span><span>Le magazine de VAECF</span></footer>
+</div>
+<section id="lecture" class="reader" hidden aria-label="Lecteur de Génération Pro">
+  <header class="reader-head">
+    <a id="back" href="#bibliotheque">‹ <span>Bibliothèque</span></a>
+    <span class="reader-title">GÉNÉRATION <b>PRO</b> <span> / N° 01</span></span>
+    <a href="edition/generation-pro-01.pdf" download aria-label="Télécharger le PDF" title="Télécharger le PDF">↓ PDF</a>
+  </header>
+  <div class="stage" tabindex="0" aria-label="Pages du magazine">
+    <div class="holder"><div class="book"></div></div>
+  </div>
+  <div class="controls" aria-label="Commandes de lecture">
+    <div class="paging">
+      <button id="prev" type="button" aria-label="Page précédente" title="Page précédente">‹</button>
+      <output id="position" aria-live="polite"></output>
+      <button id="next" type="button" aria-label="Page suivante" title="Page suivante">›</button>
+    </div>
+    <div class="viewing">
+      <button id="minus" type="button" aria-label="Réduire" title="Réduire">−</button>
+      <button id="reset" type="button" aria-label="Réinitialiser le zoom" title="Réinitialiser le zoom">100 %</button>
+      <button id="plus" type="button" aria-label="Agrandir" title="Agrandir">+</button>
+      <button id="fullscreen" type="button" aria-label="Plein écran" title="Plein écran">⛶</button>
+    </div>
+  </div>
+</section>
+<noscript><p class="frame">Activez JavaScript pour feuilleter le magazine ou téléchargez le PDF.</p></noscript>
+</body>
+</html>

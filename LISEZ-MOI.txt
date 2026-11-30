@@ -1,0 +1,14 @@
+GÉNÉRATION PRO — N° 01, édition 2027
+
+Ouvrez index.html dans un navigateur pour consulter la bibliothèque et le
+magazine. Le site fonctionne aussi en local, après extraction de l’archive.
+Le bouton de plein écran s’affiche si le navigateur autorise cette fonction.
+
+Pour la mise en ligne, déposez le contenu du dossier generation-pro sur un
+hébergement statique, en conservant index.html à la racine et le dossier
+edition à côté. Aucune installation ni compilation n’est nécessaire.
+
+Dans le lecteur, utilisez les boutons de pagination. Sur téléphone, vous
+pouvez aussi balayer horizontalement à 100 %. Sur ordinateur, les touches
+gauche et droite tournent les pages à 100 %. Le pourcentage réinitialise
+le zoom. Le bouton PDF télécharge le fichier original.
