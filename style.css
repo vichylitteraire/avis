@@ -238,3 +238,8 @@ figcaption { position: absolute; inset: auto 26px 25px; color: #463024; }
     inset: -6px 0;
   }
 }
+
+@media (max-width: 640px) {
+  #shelf .copy .actions { flex-wrap: nowrap; gap: 8px; font-size: .75rem; }
+  #shelf .download { padding-inline: 3px; }
+}
