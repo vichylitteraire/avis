@@ -16,7 +16,12 @@ const wide = matchMedia('(min-width: 821px) and (min-height: 420px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const landscapePhone = matchMedia('(max-height: 500px) and (pointer: coarse)');
 const cache = new Map();
-let page = 1;
+const note = document.querySelector('#layla-note').content.firstElementChild.cloneNode(true);
+note.querySelector('.note-open').addEventListener('click', () => {
+  turn(1);
+  stage.focus({ preventScroll: true });
+});
+let page = 0;
 let zoom = 100;
 let visible = [];
 let gesture;
@@ -26,12 +31,13 @@ function isSpread() {
 }
 
 function pagesAt(number) {
-  if (!isSpread() || number === 1 || number === issuePages) return [number];
+  if (!isSpread() || number <= 1 || number === issuePages) return [number];
   const left = number - number % 2;
   return [left, left + 1];
 }
 
 function pageImage(number) {
+  if (number === 0) return note;
   if (!cache.has(number)) {
     const image = new Image();
     image.className = 'sheet';
@@ -58,11 +64,11 @@ function render(direction = 0) {
   visible = pagesAt(page);
   book.replaceChildren(...visible.map(pageImage));
   book.classList.toggle('spread', visible.length === 2);
-  position.textContent = visible.join('–') + ' / ' + issuePages;
-  previous.disabled = visible[0] === 1;
+  position.textContent = page === 0 ? 'Avant-propos' : visible.join('–') + ' / ' + issuePages;
+  previous.disabled = page === 0;
   next.disabled = visible.at(-1) === issuePages;
   resize();
-  if (direction && old.length && !reduced.matches) {
+  if (direction && old.length && old[0] > 0 && page > 0 && !reduced.matches) {
     const leaf = document.createElement('div');
     leaf.className = 'turn ' + (direction > 0 ? 'forward' : 'backward');
     leaf.setAttribute('aria-hidden', 'true');
@@ -80,7 +86,7 @@ function render(direction = 0) {
 
 function turn(direction) {
   const target = direction < 0 ? visible[0] - 1 : visible.at(-1) + 1;
-  if (target < 1 || target > issuePages) return;
+  if (target < 0 || target > issuePages) return;
   page = pagesAt(target)[0];
   render(direction);
   stage.scrollTo(0, 0);
