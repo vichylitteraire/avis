@@ -171,7 +171,16 @@ stage.addEventListener('pointerup', (event) => {
   const x = event.clientX - gesture.x;
   const y = event.clientY - gesture.y;
   gesture = null;
-  if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y) * 1.3) turn(x < 0 ? 1 : -1);
+  if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y) * 1.3) {
+    turn(x < 0 ? 1 : -1);
+    return;
+  }
+  if (Math.hypot(x, y) > 10) return;
+  const bounds = book.getBoundingClientRect();
+  if (event.clientY < bounds.top || event.clientY > bounds.bottom) return;
+  const edge = Math.min(72, bounds.width * .2);
+  if (event.clientX >= bounds.left - 12 && event.clientX <= bounds.left + edge) turn(-1);
+  if (event.clientX <= bounds.right + 12 && event.clientX >= bounds.right - edge) turn(1);
 });
 stage.addEventListener('dragstart', (event) => event.preventDefault());
 document.querySelector('.view-options').addEventListener('click', (event) => {
