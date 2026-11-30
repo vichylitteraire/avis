@@ -159,7 +159,7 @@ document.addEventListener('keydown', (event) => {
   turn(event.key === 'ArrowLeft' ? -1 : 1);
 });
 stage.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.button !== 0 || zoom !== 100) return;
+  if (!event.isPrimary || event.button !== 0 || event.target.closest('button') || zoom !== 100) return;
   gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
   stage.setPointerCapture(event.pointerId);
 });
