@@ -1,6 +1,6 @@
 'use strict';
 
-const issuePages = 20;
+const issuePages = 23;
 const shelf = document.querySelector('#shelf');
 const reader = document.querySelector('#lecture');
 const stage = document.querySelector('.stage');
@@ -28,14 +28,14 @@ function isSpread() {
 function pagesAt(number) {
   if (!isSpread() || number === 1 || number === issuePages) return [number];
   const left = number - number % 2;
-  return [left, left + 1];
+  return left + 1 < issuePages ? [left, left + 1] : [left];
 }
 
 function pageImage(number) {
   if (!cache.has(number)) {
     const image = new Image();
     image.className = 'sheet';
-    image.src = 'issue-r2-page-' + String(number).padStart(2, '0') + '.jpg';
+    image.src = 'issue-r3-page-' + String(number).padStart(2, '0') + '.jpg';
     image.alt = number === 1 ? 'Couverture du numéro 1' :
       number === issuePages ? 'Quatrième de couverture' : 'Page ' + number;
     cache.set(number, image);
