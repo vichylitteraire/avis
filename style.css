@@ -183,3 +183,42 @@ figcaption { position: absolute; inset: auto 26px 25px; color: #463024; }
 #shelf .cover { box-shadow: 4px 2px #526079, 7px 4px #ecf0f7, 10px 6px #8797ac, 22px 22px 38px #182f5650; }
 #shelf .ledge { background: linear-gradient(var(--shelf-gold) 0 18%, #2b4e7d 18% 74%, #152e55 74%); box-shadow: 0 13px 19px #213a6350; }
 @media (max-width: 640px) { #shelf { display: flex; } }
+
+@media (max-width: 640px) {
+  #shelf .frame { width: min(440px, calc(100% - 40px)); }
+  #shelf .mast { height: clamp(46px, 8svh, 62px); }
+  #shelf .feature {
+    align-content: center;
+    grid-template-rows: auto auto;
+    gap: clamp(16px, 3.2svh, 29px);
+    margin-block: clamp(13px, 2.7svh, 25px);
+  }
+  #shelf .display {
+    grid-row: 1;
+    padding: clamp(14px, 2.7svh, 25px) 18px;
+    border-radius: 8px;
+  }
+  #shelf .cover { width: min(64%, 224px, 32svh); }
+  #shelf .ledge { height: 7px; width: 78%; }
+  #shelf .copy { text-align: center; }
+  #shelf .kicker { justify-content: center; margin-bottom: 9px; }
+  #shelf .copy h1 {
+    max-width: 13ch;
+    margin-inline: auto;
+    font-size: clamp(2rem, min(9.9vw, 5.6svh), 3.15rem);
+    line-height: .98;
+    letter-spacing: -.058em;
+    text-wrap: balance;
+  }
+  #shelf .copy h1 br { display: none; }
+  #shelf .copy .actions {
+    justify-content: center;
+    align-items: center;
+    gap: 5px 14px;
+    margin-top: clamp(11px, 2svh, 20px);
+  }
+  #shelf .primary, #shelf .download { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 640px) and (max-height: 610px) {
+  #shelf .cover { width: min(60%, 27svh); }
+}
