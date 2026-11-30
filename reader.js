@@ -19,7 +19,7 @@ const cache = new Map();
 let page = 1;
 let zoom = 100;
 let visible = [];
-let touchStart;
+let gesture;
 
 function isSpread() {
   return wide.matches && !landscapePhone.matches;
@@ -152,19 +152,25 @@ document.addEventListener('keydown', (event) => {
   event.preventDefault();
   turn(event.key === 'ArrowLeft' ? -1 : 1);
 });
-stage.addEventListener('touchstart', (event) => {
-  touchStart = event.touches.length === 1 ? event.touches[0] : null;
-}, { passive: true });
-stage.addEventListener('touchcancel', () => { touchStart = null; });
-stage.addEventListener('touchend', (event) => {
-  const end = event.changedTouches[0];
-  if (touchStart && zoom === 100 && !event.touches.length) {
-    const x = end.clientX - touchStart.clientX;
-    const y = end.clientY - touchStart.clientY;
-    if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.4) turn(x < 0 ? 1 : -1);
-  }
-  touchStart = null;
-}, { passive: true });
+stage.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0 || zoom !== 100) return;
+  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  stage.setPointerCapture(event.pointerId);
+});
+stage.addEventListener('pointercancel', (event) => {
+  if (gesture?.id === event.pointerId) gesture = null;
+});
+stage.addEventListener('pointerup', (event) => {
+  if (gesture?.id !== event.pointerId) return;
+  const x = event.clientX - gesture.x;
+  const y = event.clientY - gesture.y;
+  gesture = null;
+  if (Math.abs(x) > 42 && Math.abs(x) > Math.abs(y) * 1.3) turn(x < 0 ? 1 : -1);
+});
+stage.addEventListener('dragstart', (event) => event.preventDefault());
+document.querySelector('.view-options').addEventListener('click', (event) => {
+  if (event.target === fullscreen) event.currentTarget.open = false;
+});
 
 for (const media of [wide, landscapePhone]) {
   media.addEventListener('change', () => { if (!reader.hidden) render(); });
