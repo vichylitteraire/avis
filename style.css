@@ -222,3 +222,19 @@ figcaption { position: absolute; inset: auto 26px 25px; color: #463024; }
 @media (max-width: 640px) and (max-height: 610px) {
   #shelf .cover { width: min(60%, 27svh); }
 }
+
+@media (max-width: 640px) {
+  #shelf .copy .actions { gap: 4px 10px; font-size: .8rem; }
+  #shelf .primary, #shelf .download {
+    position: relative;
+    min-height: 32px;
+    padding: 5px 9px;
+    white-space: nowrap;
+  }
+  #shelf .primary { border-radius: 5px; }
+  #shelf .primary::before, #shelf .download::before {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+}
